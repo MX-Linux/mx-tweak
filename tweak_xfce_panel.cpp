@@ -400,7 +400,7 @@ void TweakXfcePanel::flipToHorizontal() noexcept
 
     // figure out moving the systray, if it exists
 
-    // figure out systrayID, pusleaudio plugin, and tasklistID
+    // figure out systrayID, pusleaudio plugin, notification-plugin and tasklistID
     QString systrayID = runCmd(uR"(grep \"systray\" ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml)"_s).output;
     systrayID=systrayID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
     if (verbose) qDebug() << "systray: " << systrayID;
@@ -414,6 +414,10 @@ void TweakXfcePanel::flipToHorizontal() noexcept
     QString powerID = runCmd(u"grep power-manager-plugin ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
     powerID=powerID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
     if (verbose) qDebug() << "powerID: " << powerID;
+
+    QString notificationID = runCmd(u"grep notification-plugin ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
+    notificationID=notificationID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
+    if (verbose) qDebug() << "notification-plugin: " << notificationID;
 
     QString workspacesID = runCmd(u"grep pager ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
     workspacesID = workspacesID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
@@ -500,6 +504,16 @@ void TweakXfcePanel::flipToHorizontal() noexcept
             pluginIDs.insert(switchIDindex, pulseaudioID);
             if (verbose) qDebug() << "reorderd PA list" << pluginIDs;
         }
+
+        // if notification=plugin is present, move it to in front of systray (after pulseaudio-plugin)
+        if (!notificationID.isEmpty()) {
+            int switchIDindex = 0;
+            pluginIDs.removeAll(notificationID);
+            switchIDindex = pluginIDs.indexOf(systrayID) + 1;
+            pluginIDs.insert(switchIDindex, notificationID);
+            if (verbose) qDebug() << "reorderd PA list" << pluginIDs;
+        }
+
         // if power-manager plugin is present, move it to in behind of systray
         if (!powerID.isEmpty()) {
             int switchIDindex = 0;
@@ -565,6 +579,10 @@ void TweakXfcePanel::flipToVertical() noexcept
     QString powerID = runCmd(u"grep power-manager-plugin ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
     powerID=powerID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
     if (verbose) qDebug() << "powerID: " << powerID;
+
+    QString notificationID = runCmd(u"grep notification-plugin ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
+    notificationID=notificationID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
+    if (verbose) qDebug() << "notification-plugin: " << notificationID;
 
     QString workspacesID = runCmd(u"grep pager ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s).output;
     workspacesID=workspacesID.remove(u"\""_s).section(u"-"_s,1,1).section(u" "_s,0,0);
@@ -654,6 +672,15 @@ void TweakXfcePanel::flipToVertical() noexcept
             pluginIDs.removeAll(pulseaudioID);
             switchIDindex = pluginIDs.indexOf(systrayID) + 1;
             pluginIDs.insert(switchIDindex, pulseaudioID);
+            if (verbose) qDebug() << "reorderd PA list" << pluginIDs;
+        }
+
+        // if notification plugin is present, move it to in front of systray (after pulseaudio-plugin)
+        if (!pulseaudioID.isEmpty()) {
+            int switchIDindex = 0;
+            pluginIDs.removeAll(notificationID);
+            switchIDindex = pluginIDs.indexOf(systrayID) + 1;
+            pluginIDs.insert(switchIDindex, notificationID);
             if (verbose) qDebug() << "reorderd PA list" << pluginIDs;
         }
 
