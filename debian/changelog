@@ -1,3 +1,9 @@
+mx-tweak (26.12.1mx25) mx; urgency=medium
+
+  * add notification-plugin to xfce panel plugins the panel flip routines look for
+
+ -- Dolphin Oracle <dolphinoracle@gmail.com>  Wed, 16 Dec 2026 20:08:07 -0500
+
 mx-tweak (26.10.04mx25) mx; urgency=medium
 
   * fix for check for locked root accounts
