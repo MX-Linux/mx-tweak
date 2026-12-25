@@ -1,3 +1,5 @@
+#include <QTemporaryDir>
+#include <QXmlStreamReader>
 #include <QTemporaryFile>
 #include <QProcess>
 #include <QDir>
@@ -314,23 +316,80 @@ void TweakXfcePanel::pushXfcePanelBackup_clicked() noexcept
     }
     populateBackups();
 }
+static bool stagePanel(const QString &archive, const QDir &stage)
+{
+    if (QProcess::execute(u"tar"_s, {u"--extract"_s, u"--xz"_s, u"--file"_s, archive,
+                                    u"--directory"_s, stage.path(), u"panel"_s, panelXml}) != 0) {
+        return false;
+    }
+    const QFileInfo panel(stage.filePath(u"panel"_s));
+    QFile file(stage.filePath(panelXml));
+    const QFileInfo xml(file);
+    if (!panel.isDir() || panel.isSymLink() || !xml.isFile() || xml.isSymLink()
+        || !file.open(QIODevice::ReadOnly)) {
+        return false;
+    }
+    QXmlStreamReader reader(&file);
+    if (!reader.readNextStartElement() || reader.name() != "channel"_L1
+        || reader.attributes().value(u"name"_s) != "xfce4-panel"_L1) {
+        return false;
+    }
+    while (!reader.atEnd()) {
+        reader.readNext();
+    }
+    return !reader.hasError();
+}
+
+static bool installPanel(const QDir &config, QTemporaryDir &stage)
+{
+    // Undo successful moves in reverse order if either replacement fails.
+    QList<QPair<QString, QString>> moves;
+    auto move = [&](const QString &from, const QString &to) {
+        if (!QDir().rename(from, to)) {
+            return false;
+        }
+        moves.prepend({to, from});
+        return true;
+    };
+    for (const QString &name : {u"panel"_s, panelXml}) {
+        const QString live = config.filePath(name);
+        const QFileInfo old(live);
+        if (((old.exists() || old.isSymLink()) && !move(live, stage.filePath("old-"_L1 + old.fileName())))
+            || !move(stage.filePath(name), live)) {
+            for (const auto &[from, to] : std::as_const(moves)) {
+                if (!QDir().rename(from, to)) {
+                    stage.setAutoRemove(false);
+                    qWarning() << "Panel recovery files retained in" << stage.path();
+                }
+            }
+            return false;
+        }
+    }
+    return true;
+}
+
 void TweakXfcePanel::pushXfcePanelRestore_clicked() noexcept
 {
-    // validate file first
-    switch(validateArchive("$HOME/.restore/\""_L1 + ui->comboXfcePanelBackups->currentText() + ".tar.xz\""_L1)){
-    case 0:
-        runCmd("xfce4-panel --quit; pkill xfconfd; rm -Rf ~/.config/xfce4/panel ~/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml; "_L1
-           "tar -xf $HOME/.restore/\""_L1 + ui->comboXfcePanelBackups->currentText() + ".tar.xz\" --directory=$HOME/.config/xfce4; "_L1
-           "sleep 5; xfce4-panel &"_L1);
-        break;
-    case 1:
-        QMessageBox::information(nullptr, tr("MX Tweak"),
-            tr("File is not a valid tar.xz archive file"));
-        break;
-    case 2:
-        QMessageBox::information(nullptr, tr("MX Tweak"),
-            tr("Archive does not contain a panel config"));
-        break;
+    const QDir config(QDir::homePath() + "/.config/xfce4"_L1);
+    const QString archive = QDir::homePath() + "/.restore/"_L1
+        + ui->comboXfcePanelBackups->currentText() + ".tar.xz"_L1;
+    QTemporaryDir stage(config.filePath(u".panel-XXXXXX"_s));
+    if (!stage.isValid() || !stagePanel(archive, QDir(stage.path()))) {
+        QMessageBox::warning(nullptr, tr("MX Tweak"), tr("Could not extract a valid panel configuration."));
+        return;
+    }
+    if (!config.mkpath(u"xfconf/xfce-perchannel-xml"_s)) {
+        QMessageBox::warning(nullptr, tr("MX Tweak"), tr("Could not install the panel configuration."));
+        return;
+    }
+    runCmd(u"xfce4-panel --quit; pkill xfconfd"_s);
+    const bool restored = installPanel(config, stage);
+    runCmd(u"sleep 5; xfce4-panel &"_s);
+    if (!restored) {
+        QMessageBox::warning(nullptr, tr("MX Tweak"), stage.autoRemove()
+            ? tr("Could not install the panel configuration.")
+            : tr("Panel restore failed. Recovery files are in %1.").arg(stage.path()));
+        return;
     }
     sleep(500);
     whichPanel();
@@ -355,23 +414,6 @@ int TweakXfcePanel::populateBackups() noexcept
     ui->comboXfcePanelBackups->addItems(backups);
     return backups.count();
 }
-int TweakXfcePanel::validateArchive(const QString &path) const noexcept
-{
-    QString test = runCmd("file --mime-type --brief "_L1 + path).output;
-    if (verbose) qDebug() << test;
-    // validate mime type
-    if (test != "application/x-xz"_L1){
-        return 1;
-    }
-    // validate contents
-    test = runCmd("tar --list --file "_L1 + path).output;
-    if (verbose) qDebug() << test;
-    if (!test.contains("xfconf/xfce-perchannel-xml/xfce4-panel.xml"_L1)) {
-        return 2;
-    }
-    return 0;
-}
-
 // returns first tasklist or docklike id
 QString TweakXfcePanel::getTasklistID() const noexcept
 {

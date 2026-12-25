@@ -50,7 +50,6 @@ private:
     void setPosition() noexcept;
 
     int populateBackups() noexcept;
-    int validateArchive(const QString &path) const noexcept;
 
     void sleep(int msec) noexcept;
 };
