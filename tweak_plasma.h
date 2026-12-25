@@ -25,7 +25,6 @@ private:
         bool placement : 1;
         bool workspaces : 1;
         bool singleClick : 1;
-        bool reset : 1;
         bool sysTrayIconSize : 1;
         bool autoStartDiscover : 1;
     } flags = {};

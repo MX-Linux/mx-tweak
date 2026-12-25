@@ -151,7 +151,6 @@ void TweakPlasma::checkPlasmaShowAllWorkspaces_clicked() noexcept
 void TweakPlasma::checkPlasmaResetDock_clicked() noexcept
 {
     ui->pushApplyPlasma->setEnabled(true);
-    flags.reset = true;
 }
 
 void TweakPlasma::pushApplyPlasma_clicked() noexcept
@@ -159,7 +158,8 @@ void TweakPlasma::pushApplyPlasma_clicked() noexcept
     ui->tabWidget->setEnabled(false);
     ui->pushApplyPlasma->setEnabled(false);
     QString home_path = QDir::homePath();
-    if (flags.reset) {
+    const bool reset = ui->checkPlasmaResetDock->isChecked();
+    if (reset) {
         flags.placement = false;
         flags.singleClick = false;
         flags.workspaces = false;
@@ -219,12 +219,13 @@ void TweakPlasma::pushApplyPlasma_clicked() noexcept
     }
 
     // time to reset kwin and plasmashell
-    if (flags.workspaces || flags.singleClick || flags.placement || flags.reset || flags.sysTrayIconSize) {
+    if (flags.workspaces || flags.singleClick || flags.placement || reset || flags.sysTrayIconSize) {
         // restart plasma, quit plasmashell, then restart it
         runCmd(u"sleep 1; kquitapp6 plasmashell; sleep 1;"_s);
         runSystem("kstart plasmashell");
     }
 
     setup();
+    flags = {};
     ui->tabWidget->setEnabled(true);
 }
