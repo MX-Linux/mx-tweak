@@ -1,4 +1,5 @@
 #include <QDir>
+#include <QSignalBlocker>
 #include <QThread>
 #include <QEventLoop>
 #include "ui_tweak.h"
@@ -18,11 +19,17 @@ TweakPlasma::TweakPlasma(Ui::Tweak *ui, bool verbose, QObject *parent) noexcept
     : QObject{parent}, ui{ui}, verbose{verbose}
 {
     connect(ui->pushApplyPlasma, &QPushButton::clicked, this, &TweakPlasma::pushApplyPlasma_clicked);
+    connect(ui->comboPlasmaPanelLocation, &QComboBox::currentIndexChanged, this, &TweakPlasma::comboPlasmaPanelLocation_currentIndexChanged);
+    connect(ui->checkPlasmaSingleClick, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaSingleClick_clicked);
+    connect(ui->checkPlasmaShowAllWorkspaces, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaShowAllWorkspaces_clicked);
+    connect(ui->checkPlasmaResetDock, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaResetDock_clicked);
+    connect(ui->checkPlasmaDiscoverUpdater, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaDiscoverUpdater_clicked);
     setup();
 }
 
 void TweakPlasma::setup() noexcept
 {
+    const QSignalBlocker blocker(ui->comboPlasmaPanelLocation);
     QString home_path = QDir::homePath();
     // get panel ID
     panelID = runCmd(u"grep --max-count 1 -B 8 panel $HOME/.config/plasma-org.kde.plasma.desktop-appletsrc |grep Containment"_s).output;
@@ -72,13 +79,6 @@ void TweakPlasma::setup() noexcept
     ui->pushApplyPlasma->setDisabled(true);
 
     ui->checkPlasmaResetDock->setChecked(false);
-
-    connect(ui->pushApplyPlasma, &QPushButton::clicked, this, &TweakPlasma::pushApplyPlasma_clicked);
-    connect(ui->comboPlasmaPanelLocation, &QComboBox::currentIndexChanged, this, &TweakPlasma::comboPlasmaPanelLocation_currentIndexChanged);
-    connect(ui->checkPlasmaSingleClick, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaSingleClick_clicked);
-    connect(ui->checkPlasmaShowAllWorkspaces, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaShowAllWorkspaces_clicked);
-    connect(ui->checkPlasmaResetDock, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaResetDock_clicked);
-    connect(ui->checkPlasmaDiscoverUpdater, &QCheckBox::clicked, this, &TweakPlasma::checkPlasmaDiscoverUpdater_clicked);
 }
 
 bool TweakPlasma::checkPlasma() const noexcept
