@@ -1,3 +1,4 @@
+#include <QTemporaryFile>
 #include <QProcess>
 #include <QDir>
 #include <QFile>
@@ -51,17 +52,43 @@ void TweakXfcePanel::whichPanel() noexcept
         qDebug() << "panel to use: " << panel;
     }
 }
+
+static const QString panelXml = u"xfconf/xfce-perchannel-xml/xfce4-panel.xml"_s;
+
+static void migratePanelBackup(const QDir &restore)
+{
+    const QDir legacy(restore.filePath(u".config/xfce4"_s));
+    const QFileInfo xml(legacy.filePath(panelXml));
+    const QFileInfo panel(legacy.filePath(u"panel"_s));
+    if (!xml.isFile() || xml.isSymLink() || !panel.isDir() || panel.isSymLink()) {
+        return;
+    }
+
+    const QString stamp = xml.lastModified().toString(u"dd.MM.yyyy.hh.mm.ss"_s);
+    const QString target = restore.filePath("panel_backup_"_L1 + stamp + ".tar.xz"_L1);
+    QTemporaryFile archive(restore.filePath(u".panel-XXXXXX"_s));
+    if (QFileInfo::exists(target) || !archive.open()) {
+        return;
+    }
+    archive.close();
+    const QStringList args {u"--xz"_s, u"--file"_s, archive.fileName(), u"--directory"_s,
+                            legacy.path(), u"panel"_s, panelXml};
+    if (QProcess::execute(u"tar"_s, QStringList{u"--create"_s} + args) != 0
+        || QProcess::execute(u"tar"_s, QStringList{u"--compare"_s} + args) != 0
+        || !archive.rename(target)) {
+        qWarning() << "Could not migrate panel backup to" << target;
+        return;
+    }
+    archive.setAutoRemove(false);
+    if (!QFile::remove(xml.filePath()) || !QDir(panel.filePath()).removeRecursively()) {
+        qWarning() << "Incomplete cleanup of legacy panel backup in" << legacy.path();
+    }
+}
+
 void TweakXfcePanel::setup() noexcept
 {
     QString home_path = QDir::homePath();
-    // Migrate existing older backup directory to multi-backup structure.
-    QFileInfo backuppanel(home_path + "/.restore/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"_L1);
-    if (backuppanel.exists()) {
-        runCmd("tar --create --xz --file=\"$HOME/.restore/panel_backup_"_L1
-            + backuppanel.lastModified().toString(u"dd.MM.yyyy.hh.mm.ss"_s) + ".tar.xz\""_L1
-            " --directory=$HOME/.restore/.config/xfce4 panel xfconf/xfce-perchannel-xml/xfce4-panel.xml"_L1);
-        runCmd(u"rm -R $HOME/.restore/.config/xfce4/panel $HOME/.restore/.config/xfce4/xfconf"_s);
-    }
+    migratePanelBackup(QDir(home_path + "/.restore"_L1));
 
     // setup pulseaudio plugin scale functoin
     // get files setup if they don't exist
