@@ -466,12 +466,12 @@
     <message>
         <location filename="../tweak.ui" line="844"/>
         <source>Enable hibernate on Log Out menu </source>
-        <translation>Activer l’hibernation à partir du menu de déconnexion</translation>
+        <translation>Activer la mise en veille prolongée dans le menu de fermeture de session </translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="851"/>
         <source>note: to hibernate, swap needs to be &gt;= RAM</source>
-        <translation>remarque: pour mettre en hibernation, la mémoire swap doit être ⩾ RAM</translation>
+        <translation>remarque: pour la mise en veille prolongée, le swap doit être ≥ à la RAM</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="885"/>
@@ -703,7 +703,7 @@
     <message>
         <location filename="../tweak.ui" line="1514"/>
         <source>Enable mounting of internal drives by non-root users</source>
-        <translation>Permettre le montage de disques internes par des utilisateurs•rices non root</translation>
+        <translation>Permettre le montage de disques internes par des utilisateur•rice•s non root</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="1521"/>
@@ -900,7 +900,7 @@
     <message>
         <location filename="../tweak.cpp" line="245"/>
         <source>App for quick default ui theme changes and tweaks</source>
-        <translation>Application permettant de modifier rapidement le thème de l’interface utilisateur par défaut et d’y apporter des modifications.</translation>
+        <translation>Application permettant de modifier rapidement le thème de l’interface utilisateur•rice par défaut et d’y apporter des modifications.</translation>
     </message>
     <message>
         <location filename="../tweak.cpp" line="247"/>

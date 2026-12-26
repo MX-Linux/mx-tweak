@@ -466,12 +466,12 @@
     <message>
         <location filename="../tweak.ui" line="844"/>
         <source>Enable hibernate on Log Out menu </source>
-        <translation>Activer l’hibernation à partir du menu de déconnexion</translation>
+        <translation>Activer la mise en veille prolongée dans le menu de fermeture de session </translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="851"/>
         <source>note: to hibernate, swap needs to be &gt;= RAM</source>
-        <translation>remarque : pour mettre en hibernation, la mémoire swap doit être ⩾ RAM</translation>
+        <translation>remarque : pour la mise en veille prolongée, le swap doit être ≥ à la RAM</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="885"/>

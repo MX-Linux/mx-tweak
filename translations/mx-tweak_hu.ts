@@ -82,7 +82,7 @@
         <location filename="../tweak.cpp" line="243"/>
         <location filename="../tweak.cpp" line="262"/>
         <source>MX Tweak</source>
-        <translation>MX finomhangoló</translation>
+        <translation>MX Finomhangoló</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="33"/>
@@ -728,12 +728,12 @@
     <message>
         <location filename="../tweak.ui" line="1559"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Init system that is used as the default on the main grub boot menu entry&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Alapértelmezettként használandó Init rendszer a grub boot menüben &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="1562"/>
         <source>Change Default Init System</source>
-        <translation type="unfinished"/>
+        <translation>Alapértelmezett Init rendszer megváltoztatása</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="1583"/>
@@ -825,7 +825,7 @@
     <message>
         <location filename="../tweak.ui" line="1725"/>
         <source>Enable Automatic Siduction Kernel Updates</source>
-        <translation type="unfinished"/>
+        <translation>Automatikus Siduction Kernel frissítések engedélyezése</translation>
     </message>
     <message>
         <location filename="../tweak.ui" line="1736"/>
@@ -992,7 +992,7 @@ nevet mielőtt folytatná.</translation>
     <message>
         <location filename="../tweak_theme.cpp" line="588"/>
         <source>MX Tweak</source>
-        <translation type="unfinished"/>
+        <translation>MX Finomhangoló</translation>
     </message>
     <message>
         <location filename="../tweak_theme.cpp" line="589"/>
@@ -1107,7 +1107,7 @@ nevet mielőtt folytatná.</translation>
     <message>
         <location filename="../brightness_small.cpp" line="35"/>
         <source>Brightness</source>
-        <translation type="unfinished"/>
+        <translation>Fényerő</translation>
     </message>
     <message>
         <location filename="../brightness_small.cpp" line="54"/>

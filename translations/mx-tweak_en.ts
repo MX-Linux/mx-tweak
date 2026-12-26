@@ -1073,7 +1073,7 @@ name before proceeding.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="805"/>
+        <location filename="../tweak_xfce_panel.cpp" line="832"/>
         <source>Panel Preferences</source>
         <translation type="unfinished"></translation>
     </message>
