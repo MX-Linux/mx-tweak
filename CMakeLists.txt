@@ -34,6 +34,7 @@ qt_add_executable(mx-tweak
 	tweak_thunar.cpp tweak_thunar.h
 	tweak_xfce.cpp tweak_xfce.h
 	tweak_xfce_panel.cpp tweak_xfce_panel.h
+	panelrestore.cpp panelrestore.h
 	window_buttons.cpp window_buttons.h
 	xfwm_compositor_settings.cpp xfwm_compositor_settings.h
 	images.qrc
@@ -71,6 +72,12 @@ install(TARGETS mx-tweak
 
 include(CTest)
 if(BUILD_TESTING)
+    find_package(Qt6 REQUIRED COMPONENTS Test)
+    add_executable(test_panelrestore tests/test_panelrestore.cpp panelrestore.cpp)
+    target_link_libraries(test_panelrestore PRIVATE Qt6::Core Qt6::Test)
+    add_test(NAME panelrestore COMMAND test_panelrestore)
+    set_tests_properties(panelrestore PROPERTIES TIMEOUT 20)
+
     foreach(option IN ITEMS -h --help --help-all -v --version)
         add_test(NAME cli${option} COMMAND ${CMAKE_COMMAND} -E env
             --unset=DISPLAY --unset=WAYLAND_DISPLAY --unset=QT_QPA_PLATFORM
