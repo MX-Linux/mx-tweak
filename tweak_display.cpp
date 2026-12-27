@@ -1,11 +1,46 @@
 #include <QFileInfo>
 #include <QDir>
+#include <QRegularExpression>
 #include <QSignalBlocker>
 #include "ui_tweak.h"
 #include "cmd.h"
 #include "tweak_display.h"
 
 using namespace Qt::Literals::StringLiterals;
+
+namespace
+{
+QString currentResolution(const QString &display)
+{
+    const Result query = runProc(u"xrandr"_s, {u"--query"_s});
+    if (query.exitCode != 0) {
+        return {};
+    }
+    static const QRegularExpression geometry(
+        uR"(^(\S+)\s+connected\s+(?:primary\s+)?(\d+x\d+)[+-]\d+[+-]\d+(?:\s|$))"_s);
+    // The header can describe a scaled or rotated area. Prefer the active mode
+    // listed under this output, falling back to its geometry if no mode is marked.
+    static const QRegularExpression activeMode(uR"(^\s+(\d+x\d+)\s+.*\*)"_s);
+    QString resolution;
+    for (const QString &line : query.output.split('\n')) {
+        if (!resolution.isEmpty()) {
+            if (!line.isEmpty() && !line.front().isSpace()) {
+                break;
+            }
+            const auto mode = activeMode.match(line);
+            if (mode.hasMatch()) {
+                return mode.captured(1);
+            }
+            continue;
+        }
+        const auto match = geometry.match(line);
+        if (match.hasMatch() && match.captured(1) == display) {
+            resolution = match.captured(2);
+        }
+    }
+    return resolution;
+}
+} // namespace
 
 TweakDisplay::TweakDisplay(Ui::Tweak *ui, bool verbose, QObject *parent) noexcept
     : QObject{parent}, ui{ui}, verbose{verbose}
@@ -40,16 +75,16 @@ void TweakDisplay::setup() noexcept
     // disable resolution stuff
 }
 
-void TweakDisplay::setMissingXfconfVariables(const QString &activeProfile, const QString &resolution) noexcept
+void TweakDisplay::setMissingXfconfVariables(const QString &activeProfile, const QString &display, const QString &resolution) noexcept
 {
     // set display name
-    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + ui->comboDisplay->currentText() + " -t string -s "_L1 + ui->comboDisplay->currentText() + " --create"_L1);
+    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + display + " -t string -s "_L1 + display + " --create"_L1);
 
     // set resolution
-    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + ui->comboDisplay->currentText() + "/Resolution -t string -s "_L1 + resolution.simplified() + " --create"_L1);
+    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + display + "/Resolution -t string -s "_L1 + resolution.simplified() + " --create"_L1);
 
     // set active profile
-    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + ui->comboDisplay->currentText() + "/Active -t bool -s true --create"_L1);
+    runCmd("xfconf-query --channel displays -p /"_L1 + activeProfile + '/' + display + "/Active -t bool -s true --create"_L1);
 }
 
 void TweakDisplay::setupResolutions() noexcept
@@ -62,7 +97,7 @@ void TweakDisplay::setupResolutions() noexcept
     if (verbose) qDebug() << "resolutions are :" << resolutions;
     ui->comboDisplayResolutions->addItems(resolutions.split(u'\n'));
     // set current resolution as default
-    const QString &resolution = runCmd("xrandr |grep "_L1 + display + " |cut -d+ -f1 |grep -oE '[^ ]+$'"_L1).output;
+    const QString resolution = currentResolution(display);
     if (verbose) qDebug() << "resolution is : " << resolution;
     ui->comboDisplayResolutions->setCurrentText(resolution);
 }
@@ -74,7 +109,7 @@ void TweakDisplay::setResolution() noexcept
     const QString &cmd = "xrandr --output "_L1 + display + " --mode "_L1 + resolution;
     if (verbose) qDebug() << "resolution change command is " << cmd;
     runCmd(cmd);
-    setMissingXfconfVariables(activeProfile, resolution);
+    setMissingXfconfVariables(activeProfile, display, resolution);
     setRefreshRate(display, resolution, activeProfile);
 }
 
@@ -109,23 +144,30 @@ void TweakDisplay::setScale() noexcept
 {
     // get active profile and desired scale for given resolution
     double scale = 1 / ui->spinDisplayScale->value();
-    const QString &resolution = runCmd("xrandr |grep "_L1
-        + ui->comboDisplay->currentText() + " |cut -d' ' -f3 |cut -d'+' -f1"_L1).output;
+    const QString display = ui->comboDisplay->currentText();
+    const QString resolution = currentResolution(display);
+    if (resolution.isEmpty()) {
+        qWarning() << "Cannot determine current resolution for" << display;
+        return;
+    }
     if (verbose) qDebug() << "resolution is : " << resolution;
     const QString &scaleString = QString::number(scale, 'G', 5);
     const QString &activeProfile = runCmd(u"LANG=C xfconf-query --channel displays -p /ActiveProfile"_s).output;
 
-    // set missing variables
-    setMissingXfconfVariables(activeProfile, resolution);
+    // The query processes events, so the selected output may have changed.
+    if (display != ui->comboDisplay->currentText()) {
+        return;
+    }
+    setMissingXfconfVariables(activeProfile, display, resolution);
 
     // set scale value
     const QStringList args1{u"--channel"_s, u"displays"_s, u"-p"_s,
-        '/' + activeProfile + '/' + ui->comboDisplay->currentText() + "/Scale"};
+        '/' + activeProfile + '/' + display + "/Scale"};
     const QStringList args2{u"-t"_s, u"double"_s, u"-s"_s, scaleString, u"--create"_s};
     runProc(u"xfconf-query"_s, QStringList() << args1 << args2);
 
     // set initial scale with xrandr
-    runProc(u"xrandr"_s, {u"--output"_s, ui->comboDisplay->currentText(),
+    runProc(u"xrandr"_s, {u"--output"_s, display,
        u"--scale"_s, scaleString + 'x' + scaleString});
 }
 

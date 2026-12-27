@@ -27,7 +27,7 @@ private:
         bool brightness;
     } flags = {};
 
-    void setMissingXfconfVariables(const QString &activeProfile, const QString &resolution) noexcept;
+    void setMissingXfconfVariables(const QString &activeProfile, const QString &display, const QString &resolution) noexcept;
     void setupResolutions() noexcept;
     void setResolution() noexcept;
     void setupScale() noexcept;
