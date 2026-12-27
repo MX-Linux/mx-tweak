@@ -651,12 +651,22 @@ void TweakTheme::pushThemeSaveSet_clicked() noexcept
     QString backgroundImage;
     backgroundColor.reserve(4);
     if (backgroundStyle == 1) {
-        QStringList lines = runCmd("LANG=C.UTF-8 xfconf-query -c xfce4-panel -p /panels/"_L1 + panel + "/background-rgba"_L1).output.split('\n');
-        lines.removeAt(0);
-        lines.removeAt(0);
-        for (int i = 0; i < 4; i++)
-        {
-            backgroundColor << lines.at(i).toDouble();
+        const Result rgba = runCmd("LC_ALL=C xfconf-query -c xfce4-panel -p /panels/"_L1 + panel + "/background-rgba"_L1);
+        // xfconf-query prints an array header, a blank line and one value per line.
+        const QStringList lines = rgba.output.split('\n', Qt::SkipEmptyParts);
+        if (rgba.exitCode == 0 && lines.size() == 5) {
+            for (int i = 1; i < lines.size(); ++i) {
+                bool ok = false;
+                const double value = lines.at(i).toDouble(&ok);
+                if (ok && value >= 0.0 && value <= 1.0) {
+                    backgroundColor.append(value);
+                }
+            }
+        }
+        if (backgroundColor.size() != 4) {
+            QMessageBox::warning(ui->tabWidget, tr("MX Tweak"),
+                                 tr("Could not determine the current Xfce panel configuration."));
+            return;
         }
     } else if (backgroundStyle == 2) {
         backgroundImage = runCmd("xfconf-query -c xfce4-panel -p /panels/"_L1 + panel + "/background-image"_L1).output;
