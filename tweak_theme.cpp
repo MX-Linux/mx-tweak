@@ -4,6 +4,7 @@
 #include <QDirIterator>
 #include <QFile>
 #include <QRegularExpression>
+#include <QSaveFile>
 #include "ui_tweak.h"
 #include "cmd.h"
 #include "theming_to_tweak.h"
@@ -208,18 +209,69 @@ void TweakTheme::setupComboTheme() noexcept
     }
 }
 
+namespace {
+bool isCursorSize(const QByteArray &line) {
+    const auto colon = line.indexOf(':');
+    return colon >= 0 && line.first(colon).trimmed() == "Xcursor.size";
+}
+
+int readCursorSize(const QString &path) {
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) {
+        return 0;
+    }
+    int size = 0;
+    while (!file.atEnd()) {
+        const auto line = file.readLine();
+        if (line.isNull()) {
+            break;
+        }
+        if (isCursorSize(line)) {
+            size = line.sliced(line.indexOf(':') + 1).trimmed().toInt();
+        }
+    }
+    return size;
+}
+
+bool writeCursorSize(const QString &path, int size) {
+    const QByteArray resource = "Xcursor.size: " + QByteArray::number(size) + '\n';
+    QByteArray contents;
+    bool found = false;
+    QFile file(path);
+    if (file.exists()) {
+        if (!file.open(QIODevice::ReadOnly)) {
+            return false;
+        }
+        while (!file.atEnd()) {
+            const auto line = file.readLine();
+            if (line.isNull() || file.error() != QFileDevice::NoError) {
+                return false;
+            }
+            if (isCursorSize(line)) {
+                contents += resource;
+                found = true;
+            } else {
+                contents += line;
+            }
+        }
+        file.close();
+    }
+    if (!found) {
+        if (!contents.isEmpty() && !contents.endsWith('\n')) {
+            contents += '\n';
+        }
+        contents += resource;
+    }
+    QSaveFile out(path);
+    return out.open(QIODevice::WriteOnly) && out.write(contents) == contents.size() && out.commit();
+}
+} // namespace
+
 void TweakTheme::getCursorSize() noexcept
 {
     ui->spinThemeCursorSize->blockSignals(true);
     if (desktop == Fluxbox) {
-        const QString &file = QDir::homePath() + "/.Xresources"_L1;
-        if (QFile::exists(file)){
-            const QString &size = runCmd("grep Xcursor.size "_L1
-                + file).output.section(':',1,1).simplified();
-            ui->spinThemeCursorSize->setValue(size.toInt());
-        } else {
-            ui->spinThemeCursorSize->setValue(0);
-        }
+        ui->spinThemeCursorSize->setValue(readCursorSize(QDir::homePath() + "/.Xresources"_L1));
     } else if (desktop == Xfce){
         const QString &size = runCmd(u"xfconf-query --channel xsettings"_s
             u" --property /Gtk/CursorThemeSize"_s).output.simplified();
@@ -853,25 +905,18 @@ void TweakTheme::listThemeCursors_currentTextChanged(const QString &currentText)
 
 void TweakTheme::spinThemeCursorSize_valueChanged(int value) noexcept
 {
-    const QString &size = QString::number(value);
-    QString cmd;
-
     if (desktop == Fluxbox) {
-        QString file = QDir::homePath() + "/.Xresources"_L1;
-        if (runCmd("grep Xcursor.size "_L1 + file).exitCode == 0) {
-            cmd = "sed -i 's/Xcursor.size:.*/Xcursor.size: "_L1 + size + "/' "_L1 + file;
-        } else {
-            cmd = "echo Xcursor.size: "_L1 + size + " >"_L1 + file;
+        const QString file = QDir::homePath() + "/.Xresources"_L1;
+        if (!writeCursorSize(file, value)) {
+            getCursorSize();
+            QMessageBox::warning(ui->spinThemeCursorSize, tr("Error"), tr("Could not save %1.").arg(file));
+            return;
         }
-    } else if (desktop == Xfce) {
-        cmd = ("xfconf-query --channel xsettings --property /Gtk/CursorThemeSize -t int -s "_L1 + size + " --create"_L1);
-    }
-
-    runCmd(cmd);
-    // restart fluxbox after set
-    if (desktop == Fluxbox) {
-        runCmd(u"xrdb -merge $HOME/.Xresources && fluxbox-remote restart"_s);
+        runCmd(u"xrdb -merge \"$HOME/.Xresources\" && fluxbox-remote restart"_s);
         runCmd(u"touch /tmp/fluxboxconkytweak"_s);
+    } else if (desktop == Xfce) {
+        runCmd("xfconf-query --channel xsettings --property /Gtk/CursorThemeSize -t int -s "_L1
+               + QString::number(value) + " --create"_L1);
     }
 }
 
