@@ -1,6 +1,7 @@
 #include <QDebug>
 #include <QDialog>
 #include <QDir>
+#include <QSignalBlocker>
 #include <QKeyEvent>
 #include <QMenu>
 #include <QScreen>
@@ -163,6 +164,7 @@ void brightness_small::setupBrightness() noexcept
     QString brightness=runCmd("LANG=C xrandr --verbose | awk '/"_L1 + ui->comboDisplay->currentText()
         + "/{flag=1;next}/Clones/{flag=0}flag'|grep Brightness|cut -d' ' -f2"_L1).output;
     int brightness_slider_value = static_cast<int>(brightness.toFloat() * 100);
+    const QSignalBlocker blocker(ui->sliderBrightness);
     ui->sliderBrightness->setValue(brightness_slider_value);
     qDebug() << "brightness string is " << brightness;
     qDebug() << " brightness_slider_value is " << brightness_slider_value;

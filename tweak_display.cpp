@@ -1,5 +1,6 @@
 #include <QFileInfo>
 #include <QDir>
+#include <QSignalBlocker>
 #include "ui_tweak.h"
 #include "cmd.h"
 #include "tweak_display.h"
@@ -182,6 +183,7 @@ void TweakDisplay::setupBrightness() noexcept
     const QString &brightness = runCmd("LANG=C xrandr --verbose | awk '/"_L1 + ui->comboDisplay->currentText()
         + "/{flag=1;next}/Clones/{flag=0}flag'|grep Brightness|cut -d' ' -f2"_L1).output;
     const int value = static_cast<int>(brightness.toFloat() * 100);
+    const QSignalBlocker blocker(ui->sliderDisplayBrightness);
     ui->sliderDisplayBrightness->setValue(value);
     // Tool top and label to reflect the actual value of the slider.
     const QString &strValue = QString::number(ui->sliderDisplayBrightness->value());
