@@ -168,7 +168,7 @@ void Tweak::setup() noexcept
         if (isSuperkey && TweakSuperKey::checkSuperKey()) {
             tweakSuperKey = new TweakSuperKey(ui, verbose, this);
         } else {
-            ui->tabWidget->removeTab(Tab::Superkey);
+            ui->tabWidget->removeTab(ui->tabWidget->indexOf(ui->tabSuperkey));
         }
     }
 
