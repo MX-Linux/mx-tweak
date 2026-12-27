@@ -206,7 +206,8 @@ void TweakDisplay::setupBacklight() noexcept
 }
 void TweakDisplay::setBacklight() noexcept
 {
-    const QString &backlight = QString::number(ui->sliderDisplayHardwareBacklight->value());
+    const QString &backlight = QString::number(ui->sliderDisplayHardwareBacklight->sliderPosition());
+    ui->sliderDisplayHardwareBacklight->setToolTip(backlight);
     runProc(u"sudo"_s, {u"/usr/lib/mx-tweak/backlight-brightness"_s, u"-s"_s, backlight});
     ui->labelCurrentBacklight->setText(backlight);
 }

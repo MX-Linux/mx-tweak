@@ -153,7 +153,8 @@ void brightness_small::setupbacklight() noexcept
 
 void brightness_small::setbacklight() noexcept
 {
-    const QString &backlight = QString::number(ui->sliderHardwareBacklight->value());
+    const QString &backlight = QString::number(ui->sliderHardwareBacklight->sliderPosition());
+    ui->sliderHardwareBacklight->setToolTip(backlight);
     runProc(u"sudo"_s, {u"/usr/lib/mx-tweak/backlight-brightness"_s, u"-s"_s, backlight});
     ui->labelBacklight->setText(backlight);
 }
