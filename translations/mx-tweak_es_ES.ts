@@ -3,73 +3,73 @@
     <name>QObject</name>
     <message>
         <location filename="../about.cpp" line="30"/>
-        <location filename="../about.cpp" line="99"/>
+        <location filename="../about.cpp" line="103"/>
         <source>&amp;Close</source>
         <translation>&amp;Cerrar</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="50"/>
+        <location filename="../about.cpp" line="54"/>
         <source>Could not load %1</source>
         <translation>No se pudo cargar %1</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="73"/>
+        <location filename="../about.cpp" line="77"/>
         <source>License</source>
         <translation>Licencia</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="74"/>
-        <location filename="../about.cpp" line="84"/>
+        <location filename="../about.cpp" line="78"/>
+        <location filename="../about.cpp" line="88"/>
         <source>Changelog</source>
         <translation>Registro de cambios</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="75"/>
+        <location filename="../about.cpp" line="79"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="96"/>
+        <location filename="../about.cpp" line="100"/>
         <source>Could not load changelog.</source>
         <translation>No se pudo cargar el registro de cambios.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="55"/>
+        <location filename="../main.cpp" line="74"/>
         <source>GUI for applying assorted useful tweaks</source>
         <translation>Interfaz gráfica para aplicar diversos ajustes útiles</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="58"/>
+        <location filename="../main.cpp" line="77"/>
         <source>launches brightness-systray</source>
         <translation>activa la bandeja de brillo</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="59"/>
+        <location filename="../main.cpp" line="78"/>
         <source>launches brightness-systray and shows dialog on startup, implies --tray</source>
         <translation>Lanza brightness-systray y muestra un cuadro de diálogo al iniciarse, lo que implica el uso de --tray</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="60"/>
+        <location filename="../main.cpp" line="79"/>
         <source>close application after action instead of minimize to tray.  Requires --traydialog</source>
         <translation>Cerrar la aplicación tras la acción, en lugar de minimizarla a la bandeja del sistema. Requiere la opción --traydialog</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="61"/>
+        <location filename="../main.cpp" line="80"/>
         <source>opens with display tab open.  Only valid with Xfce desktop running</source>
         <translation>se abre con la pestaña de pantalla abierta. Sólo válido con el escritorio Xfce</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="62"/>
+        <location filename="../main.cpp" line="81"/>
         <source>Opens theme tab directly.  Valid on Xfce &amp; Fluxbox desktops</source>
         <translation>Abre la pestaña del tema directamente. Válido en escritorios Xfce y Fluxbox</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="63"/>
+        <location filename="../main.cpp" line="82"/>
         <source>Display additional debug output in console</source>
         <translation>Mostrar salida de depuración adicional en la consola</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="64"/>
+        <location filename="../main.cpp" line="83"/>
         <source>Opens Other tab directly.  Valid on all desktops</source>
         <translation>Abre directamente la pestaña Otros. Válido en todos los escritorios</translation>
     </message>
@@ -958,10 +958,20 @@ nombre diferente antes de continuar.</translation>
 <context>
     <name>TweakSuperKey</name>
     <message>
-        <location filename="../tweak_superkey.cpp" line="43"/>
+        <location filename="../tweak_superkey.cpp" line="144"/>
         <source>Select application to run</source>
         <comment>will show in file dialog when selection an application to run</comment>
         <translation>Seleccione la aplicación a ejecutar</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Could not save %1.</source>
+        <translation>No se pudo guardar %1.</translation>
     </message>
 </context>
 <context>
@@ -1003,70 +1013,77 @@ nombre diferente antes de continuar.</translation>
 <context>
     <name>TweakXfcePanel</name>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="17"/>
+        <location filename="../tweak_xfce_panel.cpp" line="20"/>
         <source>Horizontal (Bottom)</source>
         <translation>Horizontal (Abajo)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="18"/>
+        <location filename="../tweak_xfce_panel.cpp" line="21"/>
         <source>Horizontal (Top)</source>
         <translation>Horizontal (Arriba)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="20"/>
+        <location filename="../tweak_xfce_panel.cpp" line="23"/>
         <source>Vertical (Left)</source>
         <translation>Vertical (Izquierda)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="21"/>
+        <location filename="../tweak_xfce_panel.cpp" line="24"/>
         <source>Vertical (Right)</source>
         <translation>Vertical (Derecha)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="23"/>
+        <location filename="../tweak_xfce_panel.cpp" line="26"/>
         <source>docklike</source>
         <translation>docklike</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="24"/>
+        <location filename="../tweak_xfce_panel.cpp" line="27"/>
         <source>Window Buttons</source>
         <translation>Botones de ventana</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="276"/>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
-        <location filename="../tweak_xfce_panel.cpp" line="300"/>
-        <location filename="../tweak_xfce_panel.cpp" line="304"/>
+        <location filename="../tweak_xfce_panel.cpp" line="305"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="389"/>
         <source>MX Tweak</source>
         <translation>MX Retoques</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>Plese remove special characters</source>
         <translation>Por favor, elimine los caracteres especiales</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>from file name</source>
         <translation>del nombre del archivo</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
         <source>File name already exists.  Choose another name</source>
         <translation>El nombre del archivo ya existe. Elija otro nombre</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="301"/>
-        <source>File is not a valid tar.xz archive file</source>
-        <translation>El archivo no es un archivo comprimido tar.xz válido</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <source>Could not extract a valid panel configuration.</source>
+        <translation>No se pudo extraer una configuración válida del panel.</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="305"/>
-        <source>Archive does not contain a panel config</source>
-        <translation>El archivo no contiene una configuración de panel</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="390"/>
+        <source>Could not install the panel configuration.</source>
+        <translation>No se pudo instalar la configuración del panel.</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="736"/>
+        <location filename="../tweak_xfce_panel.cpp" line="391"/>
+        <source>Panel restore failed. Recovery files are in %1.</source>
+        <translation>No se pudo restaurar el panel. Los archivos de recuperación se encuentran en %1.</translation>
+    </message>
+    <message>
+        <location filename="../tweak_xfce_panel.cpp" line="832"/>
         <source>Panel Preferences</source>
         <translation>Preferencias del panel</translation>
     </message>

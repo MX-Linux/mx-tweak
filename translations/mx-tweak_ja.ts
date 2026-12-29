@@ -3,73 +3,73 @@
     <name>QObject</name>
     <message>
         <location filename="../about.cpp" line="30"/>
-        <location filename="../about.cpp" line="99"/>
+        <location filename="../about.cpp" line="103"/>
         <source>&amp;Close</source>
         <translation>閉じる(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="50"/>
+        <location filename="../about.cpp" line="54"/>
         <source>Could not load %1</source>
         <translation>%1 を読み込めませんでした</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="73"/>
+        <location filename="../about.cpp" line="77"/>
         <source>License</source>
         <translation>ライセンス</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="74"/>
-        <location filename="../about.cpp" line="84"/>
+        <location filename="../about.cpp" line="78"/>
+        <location filename="../about.cpp" line="88"/>
         <source>Changelog</source>
         <translation>更新履歴</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="75"/>
+        <location filename="../about.cpp" line="79"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="96"/>
+        <location filename="../about.cpp" line="100"/>
         <source>Could not load changelog.</source>
         <translation>更新履歴を読み込めませんでした。</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="55"/>
+        <location filename="../main.cpp" line="74"/>
         <source>GUI for applying assorted useful tweaks</source>
         <translation>色々な設定が行える便利なグラフィカルツール</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="58"/>
+        <location filename="../main.cpp" line="77"/>
         <source>launches brightness-systray</source>
         <translation>明るさ調節トレイアイコンを起動</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="59"/>
+        <location filename="../main.cpp" line="78"/>
         <source>launches brightness-systray and shows dialog on startup, implies --tray</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../main.cpp" line="60"/>
+        <location filename="../main.cpp" line="79"/>
         <source>close application after action instead of minimize to tray.  Requires --traydialog</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../main.cpp" line="61"/>
+        <location filename="../main.cpp" line="80"/>
         <source>opens with display tab open.  Only valid with Xfce desktop running</source>
         <translation>画面設定タブを開きます。 Xfce デスクトップが動作している場合のみ機能します</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="62"/>
+        <location filename="../main.cpp" line="81"/>
         <source>Opens theme tab directly.  Valid on Xfce &amp; Fluxbox desktops</source>
         <translation>テーマタブを直接開きます。 Xfce と Fluxbox デスクトップでのみ有効です。</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="63"/>
+        <location filename="../main.cpp" line="82"/>
         <source>Display additional debug output in console</source>
         <translation>端末に追加のデバッグ出力を表示する</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="64"/>
+        <location filename="../main.cpp" line="83"/>
         <source>Opens Other tab directly.  Valid on all desktops</source>
         <translation>他のタブを直接開きます。すべてのデスクトップで有効です</translation>
     </message>
@@ -957,10 +957,20 @@ name before proceeding.</source>
 <context>
     <name>TweakSuperKey</name>
     <message>
-        <location filename="../tweak_superkey.cpp" line="43"/>
+        <location filename="../tweak_superkey.cpp" line="144"/>
         <source>Select application to run</source>
         <comment>will show in file dialog when selection an application to run</comment>
         <translation>実行するアプリケーションを選択</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Could not save %1.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1002,70 +1012,77 @@ name before proceeding.</source>
 <context>
     <name>TweakXfcePanel</name>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="17"/>
+        <location filename="../tweak_xfce_panel.cpp" line="20"/>
         <source>Horizontal (Bottom)</source>
         <translation>横方向 (下端)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="18"/>
+        <location filename="../tweak_xfce_panel.cpp" line="21"/>
         <source>Horizontal (Top)</source>
         <translation>横方向 (上端)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="20"/>
+        <location filename="../tweak_xfce_panel.cpp" line="23"/>
         <source>Vertical (Left)</source>
         <translation>縦方向 (左端)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="21"/>
+        <location filename="../tweak_xfce_panel.cpp" line="24"/>
         <source>Vertical (Right)</source>
         <translation>縦方向 (右端)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="23"/>
+        <location filename="../tweak_xfce_panel.cpp" line="26"/>
         <source>docklike</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="24"/>
+        <location filename="../tweak_xfce_panel.cpp" line="27"/>
         <source>Window Buttons</source>
         <translation>ウィンドウボタン</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="276"/>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
-        <location filename="../tweak_xfce_panel.cpp" line="300"/>
-        <location filename="../tweak_xfce_panel.cpp" line="304"/>
+        <location filename="../tweak_xfce_panel.cpp" line="305"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="389"/>
         <source>MX Tweak</source>
         <translation>MX Tweak</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>Plese remove special characters</source>
         <translation>特殊文字を削除してください</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>from file name</source>
         <translation>ファイル名より</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
         <source>File name already exists.  Choose another name</source>
         <translation>そのファイル名は既に存在します。別の名前を選んでください。</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="301"/>
-        <source>File is not a valid tar.xz archive file</source>
-        <translation>そのファイルは無効な tar.xz 形式です</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <source>Could not extract a valid panel configuration.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="305"/>
-        <source>Archive does not contain a panel config</source>
-        <translation>書庫にはパネルの設定を含んでいません</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="390"/>
+        <source>Could not install the panel configuration.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="736"/>
+        <location filename="../tweak_xfce_panel.cpp" line="391"/>
+        <source>Panel restore failed. Recovery files are in %1.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../tweak_xfce_panel.cpp" line="832"/>
         <source>Panel Preferences</source>
         <translation>パネルの設定</translation>
     </message>

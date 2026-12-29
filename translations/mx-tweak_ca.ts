@@ -3,73 +3,73 @@
     <name>QObject</name>
     <message>
         <location filename="../about.cpp" line="30"/>
-        <location filename="../about.cpp" line="99"/>
+        <location filename="../about.cpp" line="103"/>
         <source>&amp;Close</source>
         <translation>Tan&amp;ca </translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="50"/>
+        <location filename="../about.cpp" line="54"/>
         <source>Could not load %1</source>
         <translation>No s&apos;ha pogut carregar %1</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="73"/>
+        <location filename="../about.cpp" line="77"/>
         <source>License</source>
         <translation>Llicència</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="74"/>
-        <location filename="../about.cpp" line="84"/>
+        <location filename="../about.cpp" line="78"/>
+        <location filename="../about.cpp" line="88"/>
         <source>Changelog</source>
         <translation>Registre de canvis</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="75"/>
+        <location filename="../about.cpp" line="79"/>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="96"/>
+        <location filename="../about.cpp" line="100"/>
         <source>Could not load changelog.</source>
         <translation>No s&apos;ha pogut carregar el registre de canvis.</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="55"/>
+        <location filename="../main.cpp" line="74"/>
         <source>GUI for applying assorted useful tweaks</source>
         <translation>IGU per aplicar diversos ajustos útils</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="58"/>
+        <location filename="../main.cpp" line="77"/>
         <source>launches brightness-systray</source>
         <translation>engega brillantor-safata del sistema</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="59"/>
+        <location filename="../main.cpp" line="78"/>
         <source>launches brightness-systray and shows dialog on startup, implies --tray</source>
         <translation>executa brightness-systray i mostra el diàleg a l&apos;arrencada, implica --tray</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="60"/>
+        <location filename="../main.cpp" line="79"/>
         <source>close application after action instead of minimize to tray.  Requires --traydialog</source>
         <translation>tanca les aplicacions després de l&apos;acció en comptes de minimitzar-les a la safata. Cal --traydialog</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="61"/>
+        <location filename="../main.cpp" line="80"/>
         <source>opens with display tab open.  Only valid with Xfce desktop running</source>
         <translation>obre amb la pestanya de visualització oberta. Vàlid només amb l&apos;escriptori Xfce</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="62"/>
+        <location filename="../main.cpp" line="81"/>
         <source>Opens theme tab directly.  Valid on Xfce &amp; Fluxbox desktops</source>
         <translation>Obre directament amb la pestanya de tema. Vàlid amb els escriptoris Xfce i Fluxbox </translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="63"/>
+        <location filename="../main.cpp" line="82"/>
         <source>Display additional debug output in console</source>
         <translation>Mostra la sortida addicional de depuració a la consola</translation>
     </message>
     <message>
-        <location filename="../main.cpp" line="64"/>
+        <location filename="../main.cpp" line="83"/>
         <source>Opens Other tab directly.  Valid on all desktops</source>
         <translation>Obre una altra pestanya directament. Vàlid en tots els escriptoris.</translation>
     </message>
@@ -958,10 +958,20 @@ abans de continuar.</translation>
 <context>
     <name>TweakSuperKey</name>
     <message>
-        <location filename="../tweak_superkey.cpp" line="43"/>
+        <location filename="../tweak_superkey.cpp" line="144"/>
         <source>Select application to run</source>
         <comment>will show in file dialog when selection an application to run</comment>
         <translation>Trieu l&apos;aplicació a executar</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Error</source>
+        <translation>Error</translation>
+    </message>
+    <message>
+        <location filename="../tweak_superkey.cpp" line="161"/>
+        <source>Could not save %1.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1003,70 +1013,77 @@ abans de continuar.</translation>
 <context>
     <name>TweakXfcePanel</name>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="17"/>
+        <location filename="../tweak_xfce_panel.cpp" line="20"/>
         <source>Horizontal (Bottom)</source>
         <translation>Horitzontal (inferior)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="18"/>
+        <location filename="../tweak_xfce_panel.cpp" line="21"/>
         <source>Horizontal (Top)</source>
         <translation>Horitzontal (superior)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="20"/>
+        <location filename="../tweak_xfce_panel.cpp" line="23"/>
         <source>Vertical (Left)</source>
         <translation>Vertical (esquerra)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="21"/>
+        <location filename="../tweak_xfce_panel.cpp" line="24"/>
         <source>Vertical (Right)</source>
         <translation>Vertical (dreta)</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="23"/>
+        <location filename="../tweak_xfce_panel.cpp" line="26"/>
         <source>docklike</source>
         <translation>com un acoblador</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="24"/>
+        <location filename="../tweak_xfce_panel.cpp" line="27"/>
         <source>Window Buttons</source>
         <translation>Botons de les finestres</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="276"/>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
-        <location filename="../tweak_xfce_panel.cpp" line="300"/>
-        <location filename="../tweak_xfce_panel.cpp" line="304"/>
+        <location filename="../tweak_xfce_panel.cpp" line="305"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="389"/>
         <source>MX Tweak</source>
         <translation>MX Tweak</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>Plese remove special characters</source>
         <translation>Si us plau, eviteu els caràcters especials</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="277"/>
+        <location filename="../tweak_xfce_panel.cpp" line="306"/>
         <source>from file name</source>
         <translation>del nom del fitxer</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="283"/>
+        <location filename="../tweak_xfce_panel.cpp" line="312"/>
         <source>File name already exists.  Choose another name</source>
         <translation>El nom de fitxer ja hi és. Trieu-ne un altre.</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="301"/>
-        <source>File is not a valid tar.xz archive file</source>
-        <translation>El fitxer no és un arxiu tar.xz vàlid</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <source>Could not extract a valid panel configuration.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="305"/>
-        <source>Archive does not contain a panel config</source>
-        <translation>L&apos;arxiu no conté cap configuració de plafó</translation>
+        <location filename="../tweak_xfce_panel.cpp" line="382"/>
+        <location filename="../tweak_xfce_panel.cpp" line="390"/>
+        <source>Could not install the panel configuration.</source>
+        <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="736"/>
+        <location filename="../tweak_xfce_panel.cpp" line="391"/>
+        <source>Panel restore failed. Recovery files are in %1.</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../tweak_xfce_panel.cpp" line="832"/>
         <source>Panel Preferences</source>
         <translation>Preferències del plafó</translation>
     </message>
