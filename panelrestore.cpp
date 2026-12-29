@@ -26,7 +26,17 @@ bool stagePanel(const QString &archive, const QDir &stage)
         || !file.open(QIODevice::ReadOnly)) {
         return false;
     }
-    QXmlStreamReader reader(&file);
+    // Newer xfconf releases declare XML 1.1, which QXmlStreamReader rejects outright.
+    // Validate an in-memory copy declared as 1.0; the staged file is left untouched.
+    QByteArray contents = file.readAll();
+    if (contents.startsWith("<?xml")) {
+        const qsizetype end = contents.indexOf("?>");
+        const qsizetype version = contents.indexOf("1.1");
+        if (version >= 0 && version < end) {
+            contents.replace(version, 3, "1.0");
+        }
+    }
+    QXmlStreamReader reader(contents);
     if (!reader.readNextStartElement() || reader.name() != "channel"_L1
         || reader.attributes().value(u"name"_s) != "xfce4-panel"_L1) {
         return false;

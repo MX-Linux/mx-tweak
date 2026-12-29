@@ -33,6 +33,10 @@ private slots:
         QTest::addColumn<bool>("valid");
         const QByteArray complete(R"(<channel name="xfce4-panel"><property/></channel>)");
         QTest::newRow("panel") << complete << true << true;
+        // Newer xfconf releases write an XML 1.1 declaration.
+        const QByteArray xml11("<?xml version=\"1.1\" encoding=\"UTF-8\"?>\n\n");
+        QTest::newRow("XML 1.1") << xml11 + complete << true << true;
+        QTest::newRow("XML 1.1 truncated") << xml11 + R"(<channel name="xfce4-panel"><property/>)" << true << false;
         QTest::newRow("panel is a file") << complete << false << false;
         QTest::newRow("wrong channel") << QByteArray(R"(<channel name="xfwm4"/>)") << true << false;
         QTest::newRow("truncated") << QByteArray(R"(<channel name="xfce4-panel"><property/>)") << true << false;
