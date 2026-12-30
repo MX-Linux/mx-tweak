@@ -1134,19 +1134,30 @@ nimi ennen jatkamista.</translation>
         <translation>Laitteen taustavalo</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="36"/>
+        <location filename="../brightness_small.cpp" line="82"/>
+        <location filename="../brightness_small.cpp" line="416"/>
         <source>Brightness</source>
         <translation>Kirkkaus</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="55"/>
+        <location filename="../brightness_small.cpp" line="101"/>
         <source>Display</source>
         <translation>Näyttö</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="60"/>
+        <location filename="../brightness_small.cpp" line="106"/>
+        <source>Start at login</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="114"/>
         <source>&amp;Quit</source>
         <translation>&amp;Lopeta</translation>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="416"/>
+        <source>Could not update %1</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>

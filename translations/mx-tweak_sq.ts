@@ -1134,19 +1134,30 @@ tjetër emër, para se të ecni më tej.</translation>
         <translation>Ndriçim i Pasmë përmes Hardware-i</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="36"/>
+        <location filename="../brightness_small.cpp" line="82"/>
+        <location filename="../brightness_small.cpp" line="416"/>
         <source>Brightness</source>
         <translation>Ndriçim</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="55"/>
+        <location filename="../brightness_small.cpp" line="101"/>
         <source>Display</source>
         <translation>Ekran</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="60"/>
+        <location filename="../brightness_small.cpp" line="106"/>
+        <source>Start at login</source>
+        <translation type="unfinished"/>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="114"/>
         <source>&amp;Quit</source>
         <translation>&amp;Mbylle</translation>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="416"/>
+        <source>Could not update %1</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
