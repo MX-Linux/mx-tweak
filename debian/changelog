@@ -15,6 +15,7 @@ mx-tweak (26.12.2mx25) mx; urgency=medium
   * report changelog decompression failures
   * build.sh: reject conflicting clean modes before removing the build tree
   * update translations
+  * add autostart right-click function supporting fluxbox and XDG compliant desktops
 
  -- Dolphin Oracle <dolphinoracle@gmail.com>  Tue, 29 Dec 2026 18:39:33 -0500
 
