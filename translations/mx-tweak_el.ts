@@ -3,7 +3,7 @@
     <name>QObject</name>
     <message>
         <location filename="../about.cpp" line="30"/>
-        <location filename="../about.cpp" line="103"/>
+        <location filename="../about.cpp" line="104"/>
         <source>&amp;Close</source>
         <translation>&amp;Κλείσιμο</translation>
     </message>
@@ -29,7 +29,7 @@
         <translation>Άκυρο</translation>
     </message>
     <message>
-        <location filename="../about.cpp" line="100"/>
+        <location filename="../about.cpp" line="101"/>
         <source>Could not load changelog.</source>
         <translation>Δεν ήταν δυνατή η φόρτωση του αρχείου αλλαγών.</translation>
     </message>
@@ -976,37 +976,49 @@ name before proceeding.</source>
 <context>
     <name>TweakTheme</name>
     <message>
-        <location filename="../tweak_theme.cpp" line="65"/>
+        <location filename="../tweak_theme.cpp" line="66"/>
         <source>Plasma Widget Themes</source>
         <comment>theme style of the kde plasma widgets</comment>
         <translation>Θέματα Widget Plasma</translation>
     </message>
     <message>
-        <location filename="../tweak_theme.cpp" line="66"/>
+        <location filename="../tweak_theme.cpp" line="67"/>
         <source>Color Schemes</source>
         <comment>plasma widget color schemes</comment>
         <translation>Χρωματικά σχήματα</translation>
     </message>
     <message>
-        <location filename="../tweak_theme.cpp" line="67"/>
+        <location filename="../tweak_theme.cpp" line="68"/>
         <source>Plasma Look &amp; Feel Global Themes</source>
         <comment>plasma global themes</comment>
         <translation>Plasma Look &amp; Feel Παγκόσμια θέματα</translation>
     </message>
     <message>
-        <location filename="../tweak_theme.cpp" line="140"/>
+        <location filename="../tweak_theme.cpp" line="141"/>
         <source>Choose a theme set</source>
         <translation>Επιλογή θέματος</translation>
     </message>
     <message>
-        <location filename="../tweak_theme.cpp" line="588"/>
+        <location filename="../tweak_theme.cpp" line="640"/>
+        <location filename="../tweak_theme.cpp" line="667"/>
         <source>MX Tweak</source>
         <translation>MX Ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../tweak_theme.cpp" line="589"/>
+        <location filename="../tweak_theme.cpp" line="641"/>
+        <location filename="../tweak_theme.cpp" line="668"/>
         <source>Could not determine the current Xfce panel configuration.</source>
         <translation>Δεν ήταν δυνατό να προσδιοριστεί η τρέχουσα διαμόρφωση του ταμπλό Xfce.</translation>
+    </message>
+    <message>
+        <location filename="../tweak_theme.cpp" line="922"/>
+        <source>Error</source>
+        <translation>Σφάλμα</translation>
+    </message>
+    <message>
+        <location filename="../tweak_theme.cpp" line="922"/>
+        <source>Could not save %1.</source>
+        <translation type="unfinished"/>
     </message>
 </context>
 <context>
@@ -1042,47 +1054,47 @@ name before proceeding.</source>
         <translation>Κουμπιά παραθύρων</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="305"/>
-        <location filename="../tweak_xfce_panel.cpp" line="312"/>
-        <location filename="../tweak_xfce_panel.cpp" line="378"/>
-        <location filename="../tweak_xfce_panel.cpp" line="382"/>
-        <location filename="../tweak_xfce_panel.cpp" line="389"/>
+        <location filename="../tweak_xfce_panel.cpp" line="303"/>
+        <location filename="../tweak_xfce_panel.cpp" line="310"/>
+        <location filename="../tweak_xfce_panel.cpp" line="324"/>
+        <location filename="../tweak_xfce_panel.cpp" line="328"/>
+        <location filename="../tweak_xfce_panel.cpp" line="335"/>
         <source>MX Tweak</source>
         <translation>MX Ρυθμίσεις</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="306"/>
+        <location filename="../tweak_xfce_panel.cpp" line="304"/>
         <source>Plese remove special characters</source>
         <translation>Παρακαλώ αφαιρέστε τους ειδικούς χαρακτήρες</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="306"/>
+        <location filename="../tweak_xfce_panel.cpp" line="304"/>
         <source>from file name</source>
         <translation>από το όνομα του αρχείου</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="312"/>
+        <location filename="../tweak_xfce_panel.cpp" line="310"/>
         <source>File name already exists.  Choose another name</source>
         <translation>Το όνομα του αρχείου υπάρχει.  Επιλέξτε άλλο όνομα</translation>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="378"/>
+        <location filename="../tweak_xfce_panel.cpp" line="324"/>
         <source>Could not extract a valid panel configuration.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="382"/>
-        <location filename="../tweak_xfce_panel.cpp" line="390"/>
+        <location filename="../tweak_xfce_panel.cpp" line="328"/>
+        <location filename="../tweak_xfce_panel.cpp" line="336"/>
         <source>Could not install the panel configuration.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="391"/>
+        <location filename="../tweak_xfce_panel.cpp" line="337"/>
         <source>Panel restore failed. Recovery files are in %1.</source>
         <translation type="unfinished"/>
     </message>
     <message>
-        <location filename="../tweak_xfce_panel.cpp" line="832"/>
+        <location filename="../tweak_xfce_panel.cpp" line="778"/>
         <source>Panel Preferences</source>
         <translation>Προτιμήσεις ταμπλό</translation>
     </message>
@@ -1121,17 +1133,17 @@ name before proceeding.</source>
         <translation>Οπίσθιος φωτισμός</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="35"/>
+        <location filename="../brightness_small.cpp" line="36"/>
         <source>Brightness</source>
         <translation>Φωτεινότητα</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="54"/>
+        <location filename="../brightness_small.cpp" line="55"/>
         <source>Display</source>
         <translation>Οθόνη</translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="59"/>
+        <location filename="../brightness_small.cpp" line="60"/>
         <source>&amp;Quit</source>
         <translation>&amp;Έξοδος</translation>
     </message>

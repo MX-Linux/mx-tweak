@@ -1134,18 +1134,29 @@ name before proceeding.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="36"/>
+        <location filename="../brightness_small.cpp" line="82"/>
+        <location filename="../brightness_small.cpp" line="416"/>
         <source>Brightness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="55"/>
+        <location filename="../brightness_small.cpp" line="101"/>
         <source>Display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../brightness_small.cpp" line="60"/>
+        <location filename="../brightness_small.cpp" line="106"/>
+        <source>Start at login</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="114"/>
         <source>&amp;Quit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../brightness_small.cpp" line="416"/>
+        <source>Could not update %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
