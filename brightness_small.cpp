@@ -1,9 +1,13 @@
+#include <algorithm>
+
 #include <QDebug>
 #include <QDialog>
 #include <QDir>
 #include <QSignalBlocker>
 #include <QKeyEvent>
 #include <QMenu>
+#include <QRegularExpression>
+#include <QSaveFile>
 #include <QScreen>
 #include <QSystemTrayIcon>
 
@@ -12,6 +16,48 @@
 #include "ui_brightness_small.h"
 
 using namespace Qt::Literals::StringLiterals;
+
+namespace {
+
+const QString autostartTemplate = u"/etc/xdg/autostart/mx-tweak-tray-app-autostart.desktop"_s;
+const QString fluxboxComment = u"# brightness systray added by mx-tweak"_s;
+
+QString userAutostartFile()
+{
+    return QDir::homePath() + "/.config/autostart/mx-tweak-tray-app-autostart.desktop"_L1;
+}
+
+QString fluxboxStartupFile()
+{
+    return QDir::homePath() + "/.fluxbox/startup"_L1;
+}
+
+// matches an active (not commented out) tray app line in the fluxbox startup file
+bool isFluxboxTrayLine(const QString &line)
+{
+    static const QRegularExpression re(uR"(^\s*(/usr/bin/)?mx-tweak\s+--tray\s*&?\s*$)"_s);
+    return re.match(line).hasMatch();
+}
+
+// Latin-1 maps every byte to one character, so whatever encoding the file uses survives a rewrite
+bool readLines(const QString &path, QStringList &lines)
+{
+    QFile file(path);
+    if (!file.open(QIODevice::ReadOnly)) return false;
+    lines = QString::fromLatin1(file.readAll()).split('\n');
+    return true;
+}
+
+// QSaveFile only replaces the original once everything is written, and keeps its permissions
+bool writeLines(const QString &path, const QStringList &lines)
+{
+    QSaveFile file(path);
+    if (!file.open(QIODevice::WriteOnly)) return false;
+    file.write(lines.join('\n').toLatin1());
+    return file.commit();
+}
+
+} // namespace
 
 brightness_small::brightness_small(QWidget *parent, const QStringList &args) noexcept :
     QMainWindow(parent),
@@ -57,6 +103,14 @@ brightness_small::brightness_small(QWidget *parent, const QStringList &args) noe
         menu->addAction(full);
         menu->addSeparator();
     }
+    autostartAction = new QAction(tr("Start at login"), this);
+    autostartAction->setCheckable(true);
+    autostartAction->setChecked(autostartEnabled());
+    connect(autostartAction, &QAction::triggered, this, &brightness_small::autostartAction_triggered);
+    // refresh each time, the setting can also be changed outside of this app
+    connect(menu, &QMenu::aboutToShow, this, [this] { autostartAction->setChecked(autostartEnabled()); });
+    menu->addAction(autostartAction);
+    menu->addSeparator();
     quitAction = new QAction(QIcon::fromTheme(u"gtk-quit"_s), tr("&Quit"), this);
     connect(quitAction, &QAction::triggered, qApp, &QGuiApplication::quit);
     menu->addAction(quitAction);
@@ -294,4 +348,73 @@ void brightness_small::pushExpandBacklight_clicked() noexcept
         ui->sliderHardwareBacklight->show();
         ui->labelBacklight->show();
     }
+}
+
+bool brightness_small::isFluxbox() noexcept
+{
+    // at login the tray app is started before fluxbox itself, so check the session name first
+    return qEnvironmentVariable("XDG_SESSION_DESKTOP").compare("fluxbox"_L1, Qt::CaseInsensitive) == 0
+        || runProc(u"pgrep"_s, {u"-x"_s, u"-U"_s, QString::number(getuid()), u"fluxbox"_s}).exitCode == 0;
+}
+
+bool brightness_small::autostartEnabled() noexcept
+{
+    QStringList lines;
+    if (isFluxbox()) {
+        return readLines(fluxboxStartupFile(), lines)
+            && std::any_of(lines.cbegin(), lines.cend(), isFluxboxTrayLine);
+    }
+    // the user's file overrides the system one
+    const QString userFile = userAutostartFile();
+    if (!readLines(QFile::exists(userFile) ? userFile : autostartTemplate, lines)) return false;
+    static const QRegularExpression hidden(u"^Hidden\\s*=\\s*true\\s*$"_s);
+    return lines.indexOf(hidden) < 0;
+}
+
+bool brightness_small::setAutostartDesktopFile(bool enable) noexcept
+{
+    const QString userFile = userAutostartFile();
+    // without the user's file the system one applies, which is disabled by default
+    if (!enable) return !QFile::exists(userFile) || QFile::remove(userFile);
+
+    QStringList lines;
+    if (!readLines(QFile::exists(userFile) ? userFile : autostartTemplate, lines)) return false;
+
+    static const QRegularExpression hidden(u"^Hidden\\s*="_s);
+    lines.removeIf([](const QString &line) { return line.contains(hidden); });
+    const qsizetype header = lines.indexOf("[Desktop Entry]"_L1);
+    if (header < 0) return false;
+    lines.insert(header + 1, u"Hidden=false"_s);
+
+    return QDir().mkpath(QFileInfo(userFile).absolutePath()) && writeLines(userFile, lines);
+}
+
+bool brightness_small::setAutostartFluxbox(bool enable) noexcept
+{
+    const QString startupFile = fluxboxStartupFile();
+    QStringList lines;
+    if (!readLines(startupFile, lines)) return false;
+
+    // always remove existing entries, so enabling twice can't add duplicates
+    lines.removeIf([](const QString &line) { return line == fluxboxComment || isFluxboxTrayLine(line); });
+    if (enable) {
+        // must go before the line that launches fluxbox, nothing after "exec fluxbox" is run
+        static const QRegularExpression launch(u"^\\s*(exec\\s+)?(\\S*/)?fluxbox(\\s|$)"_s);
+        const qsizetype pos = lines.indexOf(launch);
+        if (pos < 0) return false;
+        lines.insert(pos, u"mx-tweak --tray &"_s);
+        lines.insert(pos, fluxboxComment);
+    }
+    return writeLines(startupFile, lines);
+}
+
+void brightness_small::autostartAction_triggered(bool checked) noexcept
+{
+    const bool fluxbox = isFluxbox();
+    const bool ok = fluxbox ? setAutostartFluxbox(checked) : setAutostartDesktopFile(checked);
+    if (!ok) {
+        trayicon->showMessage(tr("Brightness"), tr("Could not update %1")
+            .arg(fluxbox ? fluxboxStartupFile() : userAutostartFile()), QSystemTrayIcon::Warning);
+    }
+    autostartAction->setChecked(autostartEnabled());
 }

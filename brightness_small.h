@@ -38,6 +38,7 @@ public:
 private:
     Ui::brightness_small *ui;
     QSystemTrayIcon *trayicon;
+    QAction *autostartAction;
     QAction *quitAction;
     QAction *full;
     QMenu *menu;
@@ -50,4 +51,10 @@ private:
     void comboDisplay_currentIndexChanged(int index) noexcept;
     void sliderBrightness_valueChanged(int value) noexcept;
     void pushExpandBacklight_clicked() noexcept;
+
+    static bool isFluxbox() noexcept;
+    static bool autostartEnabled() noexcept;
+    static bool setAutostartDesktopFile(bool enable) noexcept;
+    static bool setAutostartFluxbox(bool enable) noexcept;
+    void autostartAction_triggered(bool checked) noexcept;
 };
